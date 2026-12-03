@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../../../ExamPaperLoader";
+import { useExamPapers, paperYears } from "../../../../api/examPapers";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
@@ -8,75 +10,6 @@ import {
   CheckCircle,
 } from "lucide-react";
 import React, { useState } from "react";
-
-const years = [
-  {
-    year: 2025,
-    status: "latest",
-    papers: [
-      {
-        label: "Paper 1 – General Studies",
-        link: "https://drive.google.com/file/d/1f4XCLQpuaNrSagNbNb8HPVZskLxaDA_8/view",
-      },
-      {
-        label: "Paper 2 – General Studies",
-        link: "https://drive.google.com/file/d/1Ln51ATSNvJeqnywcJ9nzDYBymObdYOC6/view",
-      },
-      {
-        label: "Paper 3 – General Studies",
-        link: "https://drive.google.com/file/d/1vGFei__wJ74nPKUcc4vJQxhapJZ1Xgpe/view",
-      },
-      {
-        label: "Paper 4 – General Tamil",
-        link: "https://drive.google.com/file/d/1XtWG6oIOAn5E4KisQjGIPduLlq2NlSIS/view",
-      },
-    ],
-  },
-  {
-    year: 2024,
-    status: "available",
-    papers: [
-      {
-        label: "Paper 1 – General Studies",
-        link: "https://drive.google.com/file/d/1-B4sEtjzj5e0k13Xda77kafcuv52uvXz/view",
-      },
-      {
-        label: "Paper 2 – General Studies",
-        link: "https://drive.google.com/file/d/1h8neK3rC7etzD7MaY9c73NwDfTgJ4IxD/view",
-      },
-      {
-        label: "Paper 3 – General Studies",
-        link: "https://drive.google.com/file/d/1x9nOApL4D1jk2ArTJ4RBSnxPh3EVifwt/view",
-      },
-      {
-        label: "Paper 4 – General Tamil",
-        link: "https://drive.google.com/file/d/1yT0YY1-UPbUj9sW6C8ZB_DXJU7yom0RK/view",
-      },
-    ],
-  },
-  {
-    year: 2023,
-    status: "available",
-    papers: [
-      {
-        label: "Paper 1 – General Studies",
-        link: "https://drive.google.com/file/d/1dpCDS_zpaghlkCL7GJinlZ-qHip1bQ3G/view",
-      },
-      {
-        label: "Paper 2 – General Studies",
-        link: "https://drive.google.com/file/d/1AK9g1vOzUTpHtKRs86J9RUy4gx7LWfe_/view",
-      },
-      {
-        label: "Paper 3 – General Studies",
-        link: "https://drive.google.com/file/d/15jQ1ds1j6mpP86cAcGOe38h98hRSE22I/view",
-      },
-      {
-        label: "Paper 4 – General Tamil",
-        link: "https://drive.google.com/file/d/1r21mEbcD7lx9D0Y03_Cobk1ruvcfbv90/view",
-      },
-    ],
-  },
-];
 
 function YearAccordion({ item }) {
   const [open, setOpen] = useState(false);
@@ -140,6 +73,8 @@ function YearAccordion({ item }) {
 }
 
 export default function Group1MainsPYQPage() {
+  const { papers, loading, error } = useExamPapers("tnpsc", "mains", "group-1");
+  const years = paperYears(papers);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       <section className="relative py-16 px-4 overflow-hidden">
@@ -228,7 +163,7 @@ export default function Group1MainsPYQPage() {
       <section className="py-8 px-4 pb-16">
         <div className="max-w-5xl mx-auto">
           <div className="space-y-4">
-            {years.map((item, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((item, index) => (
               <YearAccordion key={index} item={item} />
             ))}
           </div>

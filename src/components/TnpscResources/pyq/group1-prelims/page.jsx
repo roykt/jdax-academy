@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../../../ExamPaperLoader";
+import { useExamPapers, paperYears } from "../../../../api/examPapers";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
@@ -8,49 +10,6 @@ import {
   CheckCircle,
 } from "lucide-react";
 import React, { useState } from "react";
-
-const years = [
-  {
-    year: 2025,
-    status: "latest",
-    papers: [
-      {
-        label: "General Studies",
-        link: "https://drive.google.com/file/d/1n_djkvXx51XrFKYUmn5ij8NFgRewS2G5//view",
-      },
-    ],
-  },
-  {
-    year: 2024,
-    status: "available",
-    papers: [
-      {
-        label: "General Studies",
-        link: "https://drive.google.com/file/d/1NnH8lEx8HEVbJwRg-an9gvrRvBaGvbpo/view",
-      },
-    ],
-  },
-  {
-    year: 2022,
-    status: "available",
-    papers: [
-      {
-        label: "General Studies",
-        link: "https://drive.google.com/file/d/1HfBF2gHQw7miICJZYdaG5Spc09lJ6KNw/view",
-      },
-    ],
-  },
-  {
-    year: 2021,
-    status: "available",
-    papers: [
-      {
-        label: "General Studies",
-        link: "https://drive.google.com/file/d/1LbIgDq-oMw1iWgz275jMBUkXRip1h93g/view",
-      },
-    ],
-  },
-];
 
 function YearAccordion({ item }) {
   const [open, setOpen] = useState(false);
@@ -114,6 +73,8 @@ function YearAccordion({ item }) {
 }
 
 export default function Group1PrelimsPYQPage() {
+  const { papers, loading, error } = useExamPapers("tnpsc", "prelims", "group-1");
+  const years = paperYears(papers);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Hero Section */}
@@ -219,7 +180,7 @@ export default function Group1PrelimsPYQPage() {
       <section className="py-8 px-4 pb-16">
         <div className="max-w-5xl mx-auto">
           <div className="space-y-4">
-            {years.map((item, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((item, index) => (
               <YearAccordion key={index} item={item} />
             ))}
           </div>

@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../ExamPaperLoader";
+import { useExamPapers, paperUrl } from "../../api/examPapers";
 import React from "react";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -20,87 +22,12 @@ export default function MainsPYQTemplate({
   urlPrefix,
 }) {
   const [expandedYear, setExpandedYear] = useState(2025);
-  const driveFileIds1 = {
-    2025: "1j4AkhDtaZOsnJAd-be0BPTne02VRLm2u",
-    2024: "1a947fsAw22DSaJ-i-tLvHHZitqVhO1yo",
-    2023: "1q00cHmpghLh1YacMdIucNvEvpMT_QVo-",
-    2022: "1OndUsNSAppPW0Kgwv52413IM7jhWz-7E",
-    2021: "1YzMdlEpSDXTDdKPLYw6_2CzocFcW5_G5",
-    2020: "12SHBxZlVRMvHiIhMNP-q_LUptkJvs7Gh",
-    2019: "19F7AsrVbtQrcuPRVgoQ9K_kV6jTikGzw",
-    2018: "1q2yKQc42N-jIzMOn2_-zUxDB1OTSAdjm",
-    2017: "1tgy26r_3bagvHNj4H5ikAMFNR0uSlAgo",
-    2016: " 1dDQCh8z76vqXqECpOR4LHc156DS3Y7is",
-    2015: "1Bl5nL6JPP4mjgiziSQg-6eDvmnNdR7S0",
-    2014: "1JnfPK51JQ11rX5_iyhzl2L5ibghaTcaO",
-    2013: "1hkZA1OUp5NndZzceGGO0fAAxXXYx1AlT",
-    // add till 2013
-  };
-  const driveFileIds2 = {
-    2025: "1ZIiXTfFYjOJ-QRjGdigU1howXdQqZ4EL",
-    2024: "1CSqRqnsG0akr3BiVTeDwqkPI3vbpvjTy",
-    2023: "1Ir_SMNpPn5fcBo_ss2qQvxgm3ZmdW0Xo",
-    2022: "1OPO6o4jzxj7TDrVs0blGBA8Q_rNOXiru",
-    2021: "1yiJjilVy-QKOscDdFjyGOYjBmGIwcjpF",
-    2020: "1Ce9EZY_m8nfZRS6kF4pUM0J9A9mAsIsi",
-    2019: "17x8qsod7b48VY-_93nPdObBQMTQfP3wz",
-    2018: "1gqFgIGuDeXsy7XHuRdBzd7kJvQoPoTON",
-    2017: "1Ox5ubvOugMWEIbrTe2bN9omVZ9AFcV3j",
-    2016: "15m_dn0SnbpC1Zp5Rgzyi_6OdU74KauEf",
-    2015: "1e1GMa2vubOkXva-g4GdRMbudFAL01mJV",
-    2014: "14Ggy_1UHg9jE02WZ7gamr9dJWd06kV08",
-    2013: "15qypLzG2tKGnj-UPHZyDvJp606zjUnhf",
-    // add till 2013
-  };
-  const driveFileIds3 = {
-    2025: "1SSBEpe28C67WLJvRVkUDYvgW4I8YVBcF",
-    2024: "17yTbDelI_8OVwwZUN_2ixH_EjygBOfKm",
-    2023: "1eCDR7-OgL_oSRg8cDXUVovWKyAg97GPC",
-    2022: "1IcSHyO1AV4-8vH6ita6TCH5NL3dKxWC0",
-    2021: "1FRvZ-Wl2NHdsKqKpZFpTfEVsLAEOOdCR",
-    2020: "17pzTOMnFU_0v9-1j53gQLkO26-QRFbao",
-    2019: "1dc4OdLucj-x-Ny8TGr5Mqjzr-iYlituw",
-    2018: "1vrYOXbT9m4AMZNAuxiaLWRFxpj2rruU6",
-    2017: "10YqGufxv-FRqD2i5x3X89tjITUgUJrTb",
-    2016: "1nQdBe8oX9aSlcfs_THTQatDUjuk1HAl4",
-    2015: "14SY8RZEemR7-YAag2FSoKvI6OQcjGpX8",
-    2014: "1x1vCno5ThALN6v50PEU-j0HQtECnZCwc",
-    2013: "1PXQEQQCAm6j249_5o0d1q0TEbS_vaHqg",
-    // add till 2013
-  };
-  const driveFileIds4 = {
-    2013: "1YLR4wRyQtjPx377Ypf5ArOeSIi8CkPO-",
-    2014: "1G9fpmWQqlqdLFpmZr_EBrd4J8mD6xjls",
-    2015: "1yxieeg-9A51FJS8tq1mpBeFXmPB-7UPJ",
-    2016: "1cCyL79toeGM6Qmiqfx9ptKuFShvT8YY-",
-    2017: "1FOcEQ6uR03JuWuh59Rteyn_Juri9QIik",
-    2018: "1FOcEQ6uR03JuWuh59Rteyn_Juri9QIik",
-    2019: "1FOcEQ6uR03JuWuh59Rteyn_Juri9QIik",
-    2020: "16MBWNSIdVDBzq4aeQ-F5O8UXkKCWmfMF",
-    2021: "19o_A0W5A0HP9rbGzPl9zmBYjrAVyht0S",
-    2022: "1epxXEOMC5i7xbbpDMB0DwCifW1xayxLa",
-    2023: "1gSCiFejtbNQB02Va9aTg11lqx7r9vOoo",
-    2024: "1ilUQEK2XLQl4q3WpS2oy2NvANGcRbZQo",
-    2025: "1PFNv-XHRK2EyC98_jvDIyUdq6CMZrdv7",
-    // add till 2013
-  };
-  const getDownloadLink = (year) => {
-    const fileId = driveFileIds1[year];
-    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : "#";
-  };
-  const getDownloadLink2 = (year) => {
-    const fileId = driveFileIds2[year];
-    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : "#";
-  };
-  const getDownloadLink3 = (year) => {
-    const fileId = driveFileIds3[year];
-    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : "#";
-  };
-  const getDownloadLink4 = (year) => {
-    const fileId = driveFileIds4[year];
-    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : "#";
-  };
-  const years = Array.from({ length: 13 }, (_, i) => 2025 - i);
+  const { papers: allPapers, loading, error } = useExamPapers("upsc", "mains");
+  const number = paperNumber.replace(/\D/g, "");
+  const papers = allPapers.filter((item) => new RegExp(`(?:gs|general\\s*studies)(?:\\s*paper)?\\s*[-:]?\\s*${number}(?!\\d)`, "i").test(item.title));
+  const years = [...new Set(papers.map((item) => item.year))].sort((a, b) => b - a);
+  const getDownloadLink = (year) => paperUrl(papers.find((item) => item.year === year).pdfId);
+  const getDownloadLink2 = getDownloadLink, getDownloadLink3 = getDownloadLink, getDownloadLink4 = getDownloadLink;
 
   return (
     <main
@@ -175,7 +102,7 @@ export default function MainsPYQTemplate({
 
           {/* Year Cards */}
           <div className="space-y-4">
-            {years.map((year, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((year, index) => (
               <motion.div
                 key={year}
                 initial={{ opacity: 0, y: 20 }}
@@ -206,7 +133,7 @@ export default function MainsPYQTemplate({
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      {year === 2025 && (
+                      {year === years[0] && (
                         <span className="px-3 py-1 bg-yellow-400 text-yellow-900 text-xs font-bold rounded-full">
                           LATEST
                         </span>

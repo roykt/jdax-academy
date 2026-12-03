@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../../../ExamPaperLoader";
+import { useExamPapers, paperYears } from "../../../../api/examPapers";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
@@ -9,23 +11,6 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 import Footer from "../../../Footer";
-
-const years = [
-  {
-    year: 2025,
-    status: "latest",
-    papers: [
-      {
-        label: "GROUP IIA MAINS GENERAL TAMIL AND GENERAL STUDIES 2025",
-        link: "https://drive.google.com/file/d/1uJRHwldCFciP7aterXi9XYt0TEpJp0nI/view",
-      },
-      {
-        label: "GROUP IIA MAINS GENERAL ENGLISH AND GENERAL STUDIES 2025",
-        link: "https://drive.google.com/file/d/1QtzXjGbhh32NR_aYZ4ol9_TrM0bbgtQB/view",
-      },
-    ],
-  },
-];
 
 function YearAccordion({ item }) {
   const [open, setOpen] = useState(false);
@@ -89,6 +74,8 @@ function YearAccordion({ item }) {
 }
 
 export default function Group2MainsPYQPage() {
+  const { papers, loading, error } = useExamPapers("tnpsc", "mains", "group-2");
+  const years = paperYears(papers);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Hero Section */}
@@ -184,7 +171,7 @@ export default function Group2MainsPYQPage() {
       <section className="py-8 px-4 pb-16">
         <div className="max-w-5xl mx-auto">
           <div className="space-y-4">
-            {years.map((item, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((item, index) => (
               <YearAccordion key={index} item={item} />
             ))}
           </div>

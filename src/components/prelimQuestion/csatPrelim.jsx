@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../ExamPaperLoader";
+import { useExamPapers, paperUrl } from "../../api/examPapers";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -13,11 +15,9 @@ import { Link } from "react-router-dom";
 import React from "react";
 export default function CSATPYQPage() {
   const [expandedYear, setExpandedYear] = useState(2025);
-  const years = Array.from({ length: 13 }, (_, i) => 2025 - i);
-
-  const getDownloadLink = (year) => {
-    return `https://drive.google.com/file/d/YOUR_CSAT_FILE_ID_FOR_${year}/view`;
-  };
+  const { papers, loading, error } = useExamPapers("upsc", "prelims", null, "csat");
+  const years = [...new Set(papers.map((item) => item.year))].sort((a, b) => b - a);
+  const getDownloadLink = (year) => paperUrl(papers.find((item) => item.year === year).pdfId);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
@@ -98,7 +98,7 @@ export default function CSATPYQPage() {
 
           {/* Year Cards */}
           <div className="space-y-4">
-            {years.map((year, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((year, index) => (
               <motion.div
                 key={year}
                 initial={{ opacity: 0, y: 20 }}
@@ -127,7 +127,7 @@ export default function CSATPYQPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      {year === 2025 && (
+                      {year === years[0] && (
                         <span className="px-3 py-1 bg-yellow-400 text-yellow-900 text-xs font-bold rounded-full">
                           LATEST
                         </span>

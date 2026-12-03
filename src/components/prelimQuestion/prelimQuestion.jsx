@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../ExamPaperLoader";
+import { useExamPapers, paperUrl } from "../../api/examPapers";
 import React from "react";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -14,30 +16,10 @@ import { Link } from "react-router-dom";
 
 export default function PrelimsPYQPage() {
   const [expandedYear, setExpandedYear] = useState(2025);
-  const driveFileIds = {
-    2025: "1YlkhAahxvvqX9io-LAJPMQb8NdMmVllW",
-    2024: "1PpKT_iMtHbwBOJYldDVtkbbXoonWzNuG",
-    2023: "1e53ujPW4-idxPE2K8_x_Zd27ZHnJKNsr",
-    2022: "1P2WruBSJYydOj4QAtQb2OtZpQoRJ3wP9",
-    2021: "14qOPHhFO41-FdYMyeHnJzHNf833v5wMM",
-    2020: "1nrfA7gDc3MgYaHpJtvhtKGKak56fDe0k",
-    2019: "1Md4e8HNOKw9AobJW3aD4VB2c7hW-0X1p",
-    2018: "12wbUFz3BCwUlD7BxxfTUkaweWopxA-Y-",
-    2017: "121N5LVLbVk-To9X9zpY9RRtbQ8EaZ-bK",
-    2016: "10xVno5PZMdho68UomxypH4lOOsuawsQc",
-    2015: "1hJGowOSPTRMBgV17FSPaleoHEJrmVcp9",
-    2014: "1JG5SUOS7sMh9866z8gus-hKBPU1jfY7P",
-    2013: "1y9q6QZ_vlXV75KAipFKNZYiIAbmh3Uer",
-    // add till 2013
-  };
-  // Generate years from 2025 to 2013
-  const years = Array.from({ length: 13 }, (_, i) => 2025 - i);
-
-  // Placeholder download links - Replace with your actual Google Drive links
-  const getDownloadLink = (year) => {
-    const fileId = driveFileIds[year];
-    return fileId ? `https://drive.google.com/file/d/${fileId}/view` : "#";
-  };
+// Generate years from 2025 to 2013
+  const { papers, loading, error } = useExamPapers("upsc", "prelims", null, "gs");
+  const years = [...new Set(papers.map((item) => item.year))].sort((a, b) => b - a);
+  const getDownloadLink = (year) => paperUrl(papers.find((item) => item.year === year).pdfId);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-cyan-50">
@@ -98,7 +80,7 @@ export default function PrelimsPYQPage() {
 
           {/* Year Cards */}
           <div className="space-y-4">
-            {years.map((year, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((year, index) => (
               <motion.div
                 key={year}
                 initial={{ opacity: 0, y: 20 }}
@@ -128,7 +110,7 @@ export default function PrelimsPYQPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      {year === 2025 && (
+                      {year === years[0] && (
                         <span className="px-3 py-1 bg-yellow-400 text-yellow-900 text-xs font-bold rounded-full">
                           LATEST
                         </span>

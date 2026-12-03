@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../../../ExamPaperLoader";
+import { useExamPapers, paperYears } from "../../../../api/examPapers";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
@@ -9,59 +11,6 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 import Footer from "../../../Footer";
-
-const years = [
-  {
-    year: 2025,
-    status: "available",
-    papers: [
-      {
-        label:
-          "GROUP II AND IIA PRELIMS GENERAL TAMIL AND GENERAL STUDIES 2025",
-        link: "https://drive.google.com/file/d/1V4UqhpDI9e_1kC4nNcBXHubAe83KPUKZ/view",
-      },
-      {
-        label:
-          "GROUP II AND IIA PRELIMS GENERAL ENGLISH AND GENERAL STUDIES 2025",
-        link: "https://drive.google.com/file/d/1sM_dVUB1TEf-zXsROHUe48zLr3Uow86l/view",
-      },
-    ],
-  },
-  {
-    year: 2024,
-    status: "available",
-    papers: [
-      {
-        label:
-          "GROUP II AND IIA PRELIMS GENERAL ENGLISH AND GENERAL STUDIES 2024",
-        link: "https://drive.google.com/file/d/1UJblHCTGNcFt2Ec7AgUzqLlVICniUsus/view",
-      },
-      {
-        label:
-          "GROUP II AND IIA PRELIMS GENERAL TAMIL AND GENERAL STUDIES 2024",
-        link: "https://drive.google.com/file/d/1_SdtrHKh-vD3Cp46qNrsKL3vqVb-rwa4/view",
-      },
-    ],
-  },
-  {
-    year: 2022,
-    status: "latest",
-    papers: [
-      {
-        label: "GROUP II AND IIA PRELIMS GENERAL TAMIL 2022",
-        link: "https://drive.google.com/file/d/1mjML7VQPfKrEcQCOIJJBWpvBfbPBektY/view",
-      },
-      {
-        label: "GROUP II AND IIA PRELIMS GENERAL STUDIES 2022",
-        link: "https://drive.google.com/file/d/1v5OEFlVjkwt89Jj4T0MP0Xn0Q9xbqRbt/view",
-      },
-      {
-        label: "GROUP II AND IIA PRELIMS GENERAL ENGLISH 2022",
-        link: "https://drive.google.com/file/d/1gv7WFCU4TK79Z9YrD3xe7RwdO7oLZwuU/view",
-      },
-    ],
-  },
-];
 
 function YearAccordion({ item }) {
   const [open, setOpen] = useState(false);
@@ -125,6 +74,8 @@ function YearAccordion({ item }) {
 }
 
 export default function Group2PrelimsPYQPage() {
+  const { papers, loading, error } = useExamPapers("tnpsc", "prelims", "group-2");
+  const years = paperYears(papers);
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Hero Section */}
@@ -232,7 +183,7 @@ export default function Group2PrelimsPYQPage() {
       <section className="py-8 px-4 pb-16">
         <div className="max-w-5xl mx-auto">
           <div className="space-y-4">
-            {years.map((item, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((item, index) => (
               <YearAccordion key={index} item={item} />
             ))}
           </div>

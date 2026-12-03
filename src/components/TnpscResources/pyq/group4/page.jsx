@@ -1,3 +1,5 @@
+import ExamPaperLoader from "../../../ExamPaperLoader";
+import { useExamPapers, paperUrl } from "../../../../api/examPapers";
 import { Link } from "react-router-dom";
 import {
   ChevronDown,
@@ -8,44 +10,13 @@ import {
   CheckCircle,
 } from "lucide-react";
 
-const years = [
-  {
-    year: 2024,
-    status: "latest",
-    title: "General English",
-    url: "1ONwMguPuk4KUqrdmSM1kiI2fkrbw0sxP",
-  },
-  {
-    year: 2025,
-    status: "available",
-    title: "General English and General Studies",
-    url: "1wJn7qel_g1XT6DJKBAf-VhzvuvRZeBcA",
-  },
-  {
-    year: 2022,
-    status: "available",
-    title: "General Tamil and General Studies",
-    url: "1eZz7UliZiyedAaL7Kdh6V2d5uHHTuncT",
-  },
-  {
-    year: 2024,
-    status: "available",
-    title: "General Tamil and General Studies",
-    url: "1ji3PcgqOhapAI-zJlW6gsAtq5xBIkorN",
-  },
-  {
-    year: 2025,
-    status: "available",
-    title: "General Tamil and General Studies",
-    url: "1fDijJuo-2ySTz_fzfyp07Pfenn-HaJOK",
-  },
-];
-
 function getDownloadLink(url) {
-  return `https://drive.google.com/file/d/${url}/view`;
+  return paperUrl(url);
 }
 
 export default function Group4PYQPage() {
+  const { papers, loading, error } = useExamPapers("tnpsc", "prelims", "group-4");
+  const years = papers.map((item, index) => ({ ...item, url: item.pdfId, status: index === 0 ? "latest" : "available" }));
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       {/* Hero Section */}
@@ -152,7 +123,7 @@ export default function Group4PYQPage() {
       <section className="py-8 px-4 pb-16">
         <div className="max-w-5xl mx-auto">
           <div className="space-y-4">
-            {years.map((item, index) => (
+            {loading ? <ExamPaperLoader /> : error ? <p>Unable to load papers.</p> : years.length === 0 ? <p>No papers available.</p> : years.map((item, index) => (
               <div
                 key={index}
                 className="bg-white rounded-xl shadow-lg border-2 border-slate-200 hover:border-purple-400 transition-all duration-300"
