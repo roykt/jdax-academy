@@ -44,7 +44,6 @@ const Footer = () => {
   };
   return (
     <>
-      <TotalViews totalViews={view} />
       {/* {showScrollTop && (
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
@@ -105,7 +104,8 @@ const Footer = () => {
           <div className="w-full border-t border-yellow-300 border-opacity-20" />
 
           {/* Bottom Text */}
-          <div className="text-center text-xs md:text-sm font-semibold">
+          <div className="relative flex flex-col items-center gap-2 text-center text-xs font-semibold md:text-sm">
+            <div>
             <p style={{ textAlign: "center" }}>
               © 2025 • JD Academy of eXcellence. All rights reserved.
             </p>
@@ -130,6 +130,10 @@ const Footer = () => {
                 View Portfolio
               </a>
             </p>
+            </div>
+            <div className="md:absolute md:right-0 md:top-0">
+              <TotalViews totalViews={view} />
+            </div>
           </div>
         </motion.div>
       </footer>
