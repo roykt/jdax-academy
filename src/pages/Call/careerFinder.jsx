@@ -18,7 +18,7 @@ const CareerFinder = () => {
       // "
       style={{ marginTop: "50px" }}
     >
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-white rounded-xl shadow-lg overflow-clip">
         {/* Static Header */}
         <Header />
 

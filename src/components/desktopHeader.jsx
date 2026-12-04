@@ -236,14 +236,16 @@ export default function DesktopMenu({ isScrolled }) {
 
 const MenuButton = ({ label, open, onEnter, color, children }) => (
   <div className="relative" onMouseEnter={onEnter}>
-    <div
+    <button
+      type="button"
+      onClick={onEnter}
       className={`flex items-center gap-1 cursor-pointer font-medium ${color}`}
     >
       {label}
       <ChevronDown
         className={`w-4 h-4 transition ${open ? "rotate-180" : ""}`}
       />
-    </div>
+    </button>
     {open && children}
   </div>
 );
@@ -267,7 +269,7 @@ const Dropdown = ({ children }) => {
 };
 
 const SideItem = ({ label, onEnter, children }) => (
-  <div className="relative" onMouseEnter={onEnter}>
+  <div className="relative" onMouseEnter={onEnter} onClick={onEnter}>
     <div className="px-3 py-2 rounded-md hover:bg-gray-100 flex justify-between font-semibold cursor-pointer">
       {label} <span>▸</span>
     </div>
