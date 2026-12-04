@@ -193,12 +193,15 @@ export default function UpscMainPage() {
             Which Exam Fits You?
           </Link>
           <Link
-            to="course-comparison"
+            to="/course-comparison"
             className="px-8 py-4 bg-purple-700 rounded-xl font-bold hover:bg-purple-800 transition"
           >
             Compare All Exams
           </Link>
-          <Link className="px-8 py-4 border-2 border-white rounded-xl font-bold hover:bg-white hover:text-purple-600 transition">
+          <Link
+            to="/contact"
+            className="px-8 py-4 border-2 border-white rounded-xl font-bold hover:bg-white hover:text-purple-600 transition"
+          >
             Talk to Counselor
           </Link>
         </div>

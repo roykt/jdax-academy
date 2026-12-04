@@ -111,14 +111,14 @@ export default function Header() {
                 onClick={() => setMobileMenuOpen(true)}
                 className="mr-3"
               />
-              <Link to="/" className="flex items-center">
+              <Link to="/" className="flex min-w-0 items-center">
                 <img
                   src={img}
                   alt="Logo"
-                  className="h-[50px] w-[100px] object-contain"
+                  className="h-[50px] w-[100px] shrink-0 object-contain"
                 />
                 <span
-                  className={`text-base sm:text-xl xl:text-2xl leading-tight font-bold ${
+                  className={`min-w-0 truncate text-base sm:text-xl xl:text-2xl leading-tight font-bold ${
                     isScrolled ? "text-yellow-400" : "text-[#0d1117]"
                   } ml-[-1.5rem]`}
                 >
@@ -166,7 +166,7 @@ export default function Header() {
 
       {/* Mobile Slide-in Menu */}
       <div
-        className={`fixed top-0 left-0 h-full w-[280px] z-50 transform transition-transform duration-300 bg-gradient-to-b from-[#0d1117] to-[#431aa0] py-6 px-5 ${
+        className={`fixed top-0 left-0 h-full w-[85vw] max-w-[280px] z-50 transform transition-transform duration-300 bg-gradient-to-b from-[#0d1117] to-[#431aa0] py-6 px-5 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -191,7 +191,7 @@ export default function Header() {
             <ChevronRight
               size={18}
               className={`transition-transform ${
-                openMenus.upsc ? "rotate-90" : ""
+                openMenus.new ? "rotate-90" : ""
               }`}
             />
           </div>
@@ -265,7 +265,7 @@ export default function Header() {
             <ChevronRight
               size={18}
               className={`transition-transform ${
-                openMenus.tnpscCourse ? "rotate-90" : ""
+                openMenus.ssb ? "rotate-90" : ""
               }`}
             />
           </div>
@@ -361,7 +361,8 @@ export default function Header() {
               {openMenus.syllabus && (
                 <div className="ml-5 space-y-2 text-white">
                   {/* Prelims */}
-                  <Link
+                  <button
+                    type="button"
                     className="w-full text-left font-semibold hover:text-yellow-300"
                     onClick={() =>
                       setOpenSubMenu(
@@ -370,7 +371,7 @@ export default function Header() {
                     }
                   >
                     Prelims Syllabus
-                  </Link>
+                  </button>
 
                   {openSubMenu === "prelims" && (
                     <div className="ml-4 space-y-1 text-sm">

@@ -19,7 +19,7 @@ const WhereToStudyPage = () => {
     //   box-border
     // "
     >
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-white rounded-xl shadow-lg overflow-clip">
         {/* Static Header */}
         <Header />
 
