@@ -168,7 +168,7 @@ export default function AboutUs() {
 
         {/* Mission & Vision */}
 
-        <section className="py-8 sm:py-16 px-4 sm:px-6 md:px-20 bg-gray-50">
+        <section className="bg-gray-50 px-4 py-6 sm:px-6 sm:py-8 md:px-20">
           {/* Motto */}
           <div className="flex flex-col sm:flex-row items-center gap-4 mb-10">
             {/* Globe */}
