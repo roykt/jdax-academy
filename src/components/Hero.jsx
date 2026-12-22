@@ -37,7 +37,7 @@ function FeedItem({ image, type, children, time, url }) {
       className="block py-2 first:pt-0 last:pb-0"
     >
       <div className="flex items-start gap-3">
-      <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-slate-200 shadow-sm sm:w-36">
+      <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-slate-200 shadow-sm sm:w-28">
         <img src={image} alt="" className="h-full w-full object-cover" />
         <span
           className={`absolute bottom-1.5 left-1.5 grid h-6 w-6 place-items-center rounded-md text-white ${isYoutube ? "bg-red-600" : "bg-gradient-to-br from-purple-600 via-rose-500 to-amber-400"}`}
@@ -99,14 +99,14 @@ export default function Hero() {
   const [group, setGroup] = useState("");
   const [schedules, setSchedules] = useState([]);
   const [scheduleStatus, setScheduleStatus] = useState("loading");
-  const [latestVideo, setLatestVideo] = useState(null);
+  const [latestVideos, setLatestVideos] = useState([]);
   const [videoStatus, setVideoStatus] = useState("loading");
 
   useEffect(() => {
     const controller = new AbortController();
     getYouTubeUpdates(null, controller.signal)
       .then(({ items }) => {
-        setLatestVideo(items[0] || null);
+        setLatestVideos(items.slice(0, 3));
         setVideoStatus("ready");
       })
       .catch((error) => {
@@ -221,15 +221,18 @@ export default function Hero() {
                 <p className="py-2 text-sm text-slate-500">
                   Unable to load the latest video.
                 </p>
-              ) : latestVideo ? (
-                <FeedItem
-                  image={latestVideo.image}
-                  type="YouTube"
-                  time={formatUpdateDate(latestVideo.publishedAt)}
-                  url={latestVideo.url}
-                >
-                  {latestVideo.title}
-                </FeedItem>
+              ) : latestVideos.length ? (
+                latestVideos.map((video) => (
+                  <FeedItem
+                    key={video.id || video.url}
+                    image={video.image}
+                    type="YouTube"
+                    time={formatUpdateDate(video.publishedAt)}
+                    url={video.url}
+                  >
+                    {video.title}
+                  </FeedItem>
+                ))
               ) : (
                 <p className="py-2 text-sm text-slate-500">
                   No videos available.
