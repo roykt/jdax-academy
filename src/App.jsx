@@ -91,6 +91,7 @@ import RRB from "./pages/ssb/rrb";
 import Regulatory from "./pages/ssb/regulartory";
 import SchedulesPage from "./pages/SchedulesPage";
 import UpdatesPage from "./pages/UpdatesPage";
+import CurrentAffairsPage from "./pages/CurrentAffairsPage";
 
 function App() {
   return (
@@ -213,6 +214,7 @@ function App() {
       <Route path="/regulatory" element={<Regulatory />} />
       <Route path="/schedules" element={<SchedulesPage />} />
       <Route path="/updates" element={<UpdatesPage />} />
+      <Route path="/resources/current-affairs" element={<CurrentAffairsPage />} />
     </Routes>
   );
 }

@@ -200,6 +200,7 @@ export default function DesktopMenu({ isScrolled }) {
               </SideDropdown>
             )}
           </SideItem>
+          <MenuLink to="/resources/current-affairs">Current Affairs</MenuLink>
         </Dropdown>
       </MenuButton>
 
@@ -311,7 +312,7 @@ const SideDropdown = ({ children, wide, inline }) => {
 const MenuLink = ({ to, children }) => (
   <Link
     to={to}
-    className="block px-3 py-2 rounded-md hover:bg-gray-100 font-medium"
+    className="block px-3 py-2 rounded-md hover:bg-gray-100 font-semibold"
   >
     {children}
   </Link>

@@ -329,6 +329,13 @@ export default function Header() {
           )}
           {/* Resources */}
           <p className="font-semibold text-yellow-300 mt-6">Resources</p>
+          <Link
+            to="/resources/current-affairs"
+            className="block font-semibold hover:text-yellow-300"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Current Affairs
+          </Link>
 
           <div
             className="flex justify-between items-center cursor-pointer hover:text-yellow-300"
