@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronRight, GraduationCap, Instagram, Play } from "lucide-react";
+import { ArrowRight, ChevronRight, Instagram, Play } from "lucide-react";
 import santhomeImg from "../assets/santhome.png";
+import schoolIconImg from "../assets/generated/jdax-school-icon.png";
 import { apiGet } from "../api/client";
 import { formatUpdateDate, getYouTubeUpdates } from "../api/socialUpdates";
 import ExamPaperLoader from "./ExamPaperLoader";
@@ -36,7 +37,7 @@ function FeedItem({ image, type, children, time, url }) {
       className="block py-2 first:pt-0 last:pb-0"
     >
       <div className="flex items-start gap-3">
-      <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-slate-200 shadow-sm sm:w-36">
+      <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-slate-200 shadow-sm sm:w-28">
         <img src={image} alt="" className="h-full w-full object-cover" />
         <span
           className={`absolute bottom-1.5 left-1.5 grid h-6 w-6 place-items-center rounded-md text-white ${isYoutube ? "bg-red-600" : "bg-gradient-to-br from-purple-600 via-rose-500 to-amber-400"}`}
@@ -98,14 +99,14 @@ export default function Hero() {
   const [group, setGroup] = useState("");
   const [schedules, setSchedules] = useState([]);
   const [scheduleStatus, setScheduleStatus] = useState("loading");
-  const [latestVideo, setLatestVideo] = useState(null);
+  const [latestVideos, setLatestVideos] = useState([]);
   const [videoStatus, setVideoStatus] = useState("loading");
 
   useEffect(() => {
     const controller = new AbortController();
     getYouTubeUpdates(null, controller.signal)
       .then(({ items }) => {
-        setLatestVideo(items[0] || null);
+        setLatestVideos(items.slice(0, 3));
         setVideoStatus("ready");
       })
       .catch((error) => {
@@ -146,31 +147,34 @@ export default function Hero() {
     [schedules, category, group],
   );
   return (
-    <section className="bg-white px-4 pb-4 pt-10 sm:px-7 lg:px-9 lg:pb-5 lg:pt-14">
-      <div className="mx-auto max-w-[1440px]">
-        <header className="mx-auto grid max-w-5xl items-center gap-7 text-center md:grid-cols-[190px_1fr] md:gap-10 md:text-left">
-          <img
-            src={santhomeImg}
-            alt="Santhome Cathedral"
-            className="mx-auto h-44 w-32 rounded-xl object-cover shadow-md md:h-56 md:w-36"
-          />
-          <div>
-            <div className="mx-auto grid h-14 w-12 place-items-center rounded-b-[1.4rem] rounded-t-md bg-[#4d0ca5] text-[#ffd221] shadow-md md:mx-0" aria-hidden="true">
-              <GraduationCap size={30} />
+    <section className="mb-0 bg-white px-6 pb-0 pt-1 sm:px-8">
+      <div className="mx-auto max-w-[2000px]">
+        <header className="grid items-center gap-6 py-4 text-center lg:grid-cols-[250px_minmax(0,1fr)_300px] lg:gap-7">
+          <div className="flex justify-center lg:border-r-4 lg:border-[#e9e5fb] lg:pr-6">
+            <img
+              src={santhomeImg}
+              alt="Santhome Cathedral"
+              className="h-36 w-28 object-contain sm:h-44 sm:w-36 lg:h-52 lg:w-44"
+            />
+          </div>
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-6">
+              <img
+                src={schoolIconImg}
+                alt="JDAX school icon"
+                className="h-16 w-16 rounded-2xl object-cover shadow-md"
+              />
+              <p className="text-sm font-black tracking-[0.2em] text-[#4613a3] sm:text-base lg:text-xl">
+                WELCOME TO
+              </p>
             </div>
-            <p className="mt-5 text-lg font-black tracking-[0.2em] text-[#4613a3] sm:text-xl">
-              WELCOME TO
-            </p>
-            <h1 className="mt-1 text-[clamp(2.35rem,5vw,4.6rem)] font-black leading-[.95] tracking-tight text-[#4d0ca5]">
+            <h1 className="mx-auto mt-4 max-w-[850px] text-[clamp(1.75rem,2.6vw,2.8rem)] font-black leading-tight tracking-tight text-[#4d0ca5]">
               JD Academy of eXcellence <span className="text-[#ffc900]">JDAX</span>
             </h1>
-            <p className="mt-3 text-base font-bold text-[#161340] sm:text-lg">
+            <p className="mx-auto mt-3 max-w-[700px] text-base font-bold text-[#161340] sm:text-lg lg:text-xl">
               We believe in the transformative journey of every aspirant.
             </p>
-            <p className="mt-3 max-w-3xl text-sm font-semibold leading-snug text-[#20204a] sm:text-base">
-              Located in the heart of Santhome near the iconic Santhome Cathedral, Chennai, JDAX Academy is a unique academic unit initiated by the Archdiocese of Madras-Mylapore.
-            </p>
-            <div className="mx-auto mt-5 grid max-w-md gap-2 sm:grid-cols-2">
+            <div className="mx-auto mt-5 grid max-w-[560px] gap-3 sm:grid-cols-2">
               <Link
                 to="/course-comparison"
                 className="flex min-h-10 items-center justify-center rounded-lg bg-[#4b07aa] px-3 py-1.5 text-center text-sm font-bold text-white shadow-md transition hover:bg-[#3d068b]"
@@ -185,14 +189,31 @@ export default function Hero() {
               </Link>
             </div>
           </div>
+          <div className="mx-auto w-full max-w-[300px]">
+            <div className="aspect-video overflow-hidden rounded-xl border-4 border-[#ffd221] bg-slate-900 shadow-lg">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube.com/embed/aGQqcuiTCt4?rel=0"
+                title="JDAX introduction"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </header>
 
-        <section className="mt-10 grid min-w-0 overflow-hidden rounded-2xl border border-[#f2b900] bg-white shadow-sm lg:grid-cols-2">
-          <div className="flex min-w-0 flex-col border-b border-[#f2b900] p-4 sm:p-5 lg:border-b-0 lg:border-r">
-            <h2 className="flex items-center gap-3 text-2xl font-black text-[#4c0da7]">
-              <span>Latest from JDAX</span>
-              <i className="h-1 flex-1 rounded bg-[#ffd221]" />
-            </h2>
+        <section className="mt-3 grid min-w-0 overflow-hidden rounded-2xl border border-[#f2b900] bg-white shadow-sm lg:grid-cols-2">
+          <div className="min-w-0 border-b border-[#f2b900] p-5 sm:p-6 lg:border-b-0 lg:border-r">
+            <div className="flex items-center gap-3">
+              <h2 className="shrink-0 text-2xl font-black text-[#4c0da7]">Latest from JDAX</h2>
+              <i className="h-1 min-w-4 flex-1 rounded bg-[#ffd221]" />
+              <Link
+                to="/updates"
+                className="shrink-0 text-sm font-bold text-[#4b07aa] sm:text-base"
+              >
+                See all updates <ArrowRight className="ml-1 inline-block" size={17} />
+              </Link>
+            </div>
             <div className="mt-3 divide-y divide-slate-200">
               {videoStatus === "loading" ? (
                 <ExamPaperLoader label="Loading latest video" large />
@@ -200,33 +221,36 @@ export default function Hero() {
                 <p className="py-2 text-sm text-slate-500">
                   Unable to load the latest video.
                 </p>
-              ) : latestVideo ? (
-                <FeedItem
-                  image={latestVideo.image}
-                  type="YouTube"
-                  time={formatUpdateDate(latestVideo.publishedAt)}
-                  url={latestVideo.url}
-                >
-                  {latestVideo.title}
-                </FeedItem>
+              ) : latestVideos.length ? (
+                latestVideos.map((video) => (
+                  <FeedItem
+                    key={video.id || video.url}
+                    image={video.image}
+                    type="YouTube"
+                    time={formatUpdateDate(video.publishedAt)}
+                    url={video.url}
+                  >
+                    {video.title}
+                  </FeedItem>
+                ))
               ) : (
                 <p className="py-2 text-sm text-slate-500">
                   No videos available.
                 </p>
               )}
             </div>
-            <Link
-              to="/updates"
-              className="flex w-fit items-center gap-2 pt-5 text-lg font-bold text-[#4b07aa]"
-            >
-              See all updates <ArrowRight size={20} />
-            </Link>
           </div>
-          <div className="flex min-w-0 flex-col p-4 sm:p-5">
-            <h2 className="flex items-center gap-3 text-2xl font-black text-[#4c0da7]">
-              <span>Upcoming classes</span>
-              <i className="h-1 flex-1 rounded bg-[#ffd221]" />
-            </h2>
+          <div className="min-w-0 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <h2 className="shrink-0 text-2xl font-black text-[#4c0da7]">Upcoming classes</h2>
+              <i className="h-1 min-w-4 flex-1 rounded bg-[#ffd221]" />
+              <Link
+                to="/schedules"
+                className="shrink-0 text-sm font-bold text-[#4b07aa] sm:text-base"
+              >
+                See all schedules <ArrowRight className="ml-1 inline-block" size={17} />
+              </Link>
+            </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {exams.map(([label, value]) => (
                 <button
@@ -277,27 +301,9 @@ export default function Hero() {
                 </p>
               )}
             </div>
-            <Link
-              to="/schedules"
-              className="flex w-fit items-center gap-2 pt-5 text-lg font-bold text-[#4b07aa]"
-            >
-              See all schedules <ArrowRight size={20} />
-            </Link>
           </div>
         </section>
 
-        <section className="mx-auto mt-6 max-w-md text-center">
-          <h2 className="text-3xl font-black text-[#161340] sm:text-4xl">JDAX Video</h2>
-          <div className="mx-auto mt-3 aspect-video max-w-sm overflow-hidden rounded-xl border-4 border-[#ffd221] bg-slate-900 shadow-lg">
-            <iframe
-              className="h-full w-full"
-              src="https://www.youtube.com/embed/aGQqcuiTCt4?rel=0"
-              title="JDAX introduction"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </section>
       </div>
     </section>
   );
